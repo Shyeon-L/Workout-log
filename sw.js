@@ -1,4 +1,4 @@
-const CACHE = 'workout-log-v5';
+const CACHE = 'workout-log-v6';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './guides/theraband-guide.webp',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
