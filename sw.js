@@ -1,4 +1,4 @@
-const CACHE = 'workout-log-v4';
+const CACHE = 'workout-log-v5';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
