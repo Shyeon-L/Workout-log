@@ -634,6 +634,10 @@ form.sheet-body > .sheet-actions{
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5V13m0 0-3 5m3-5 3 5M7 10l5-1 5 1"/></svg>
           주말 맨몸 가이드
         </button>
+        <button class="chip" data-guide="theraband">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3 0 3 3 6 3s3-3 6-3 3 3 6 3"/><path d="M3 15c3 0 3 3 6 3s3-3 6-3 3 3 6 3"/></svg>
+          세라밴드 가이드
+        </button>
       </div>
 
       <div id="planWrap"></div>
@@ -836,6 +840,7 @@ form.sheet-body > .sheet-actions{
   <div class="guide-tabs">
     <button class="gtab on" data-gtab="machine">머신 4종</button>
     <button class="gtab" data-gtab="posture">주말 맨몸</button>
+    <button class="gtab" data-gtab="theraband">세라밴드</button>
   </div>
   <div class="sheet-body">
     <div class="guide-wrap" id="guideWrap">
@@ -2806,13 +2811,21 @@ form.sheet-body > .sheet-actions{
       tips: ['월 엔젤 · 데드버그 · 글루트 브리지 · 버드독 4동작',
         '허리는 바닥에 붙이고, 반동 없이 천천히 진행하세요.',
         '무릎이 아프면 사이드 플랭크는 무릎 대고 해도 좋아요.']
+    },
+    theraband: {
+      src: 'guides/theraband-guide.webp',
+      tips: ['밴드 풀 어파트 · 시티드 밴드 로우 2동작',
+        '팔은 어깨 높이, 어깨를 내리고 날개뼈를 모으며 가슴 앞으로 당기세요.',
+        '밴드는 짧게 잡지 말고, 당길 때 숨을 내쉬고 천천히 되돌리세요.',
+        '어깨·팔꿈치가 불편하면 반동 없이 가동범위를 줄여서 하세요.']
     }
   };
   function openGuide(key) {
     var g = GUIDE[key] || GUIDE.machine;
     $('#guideWrap').classList.remove('zoom');
     $('#guideImg').src = g.src;
-    $('#guideImg').alt = key === 'machine' ? '머신 4종 자세 가이드' : '주말 맨몸 동작 가이드';
+    var guideAlt = { machine: '머신 4종 자세 가이드', posture: '주말 맨몸 동작 가이드', theraband: '세라밴드 2동작 가이드' };
+    $('#guideImg').alt = guideAlt[key] || '운동 자세 가이드';
     $('#guideTips').innerHTML = '<ul style="padding-left:18px;margin:0">' + g.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
     $$('.gtab').forEach(function (b) { b.classList.toggle('on', b.dataset.gtab === key); });
     openSheet('guideSheet');
