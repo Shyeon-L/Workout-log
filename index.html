@@ -731,8 +731,8 @@ form.sheet-body > .sheet-actions{
       <div class="dock-bar"><i id="dockBar"></i></div>
     </div>
     <div class="dock-btns">
+      <button class="pbtn" data-preset="50" aria-label="휴식 50초 타이머 시작">50초</button>
       <button class="pbtn" data-preset="60" aria-label="휴식 60초 타이머 시작">60초</button>
-      <button class="pbtn" data-preset="75" aria-label="휴식 75초 타이머 시작">75초</button>
       <button class="pbtn only-idle" id="tMore" aria-label="동작·스트레칭 타이머 시간 고르기">동작</button>
       <button class="cbtn ghost only-run" id="tReset" aria-label="타이머 리셋">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
@@ -748,7 +748,7 @@ form.sheet-body > .sheet-actions{
 <div class="sheet" id="timerSheet" role="dialog" aria-modal="true" aria-label="타이머 시작">
   <div class="grab"></div>
   <div class="sheet-head">
-    <div><h2>타이머 시작</h2><p>휴식은 60·75초, 동작·스트레칭은 시간을 골라 바로</p></div>
+    <div><h2>타이머 시작</h2><p>휴식은 50·60초, 동작·스트레칭은 시간을 골라 바로</p></div>
     <button class="close" data-close="timerSheet" aria-label="닫기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
@@ -757,8 +757,8 @@ form.sheet-body > .sheet-actions{
     <div class="tp-group">
       <div class="tp-lb"><i class="rest"></i>휴식</div>
       <div class="tp-grid">
+        <button type="button" class="tp-btn" data-mode="rest" data-start="50">50초</button>
         <button type="button" class="tp-btn" data-mode="rest" data-start="60">60초</button>
-        <button type="button" class="tp-btn" data-mode="rest" data-start="75">75초</button>
       </div>
     </div>
     <div class="tp-group">
@@ -988,8 +988,8 @@ form.sheet-body > .sheet-actions{
     <div class="fl">
       <span class="lb">휴식 시간</span>
       <div class="seg" id="cfRest">
-        <button type="button" data-rest="60" class="on">60초</button>
-        <button type="button" data-rest="75">75초</button>
+        <button type="button" data-rest="50" class="on">50초</button>
+        <button type="button" data-rest="60">60초</button>
         <button type="button" data-rest="0">없음</button>
       </div>
     </div>
