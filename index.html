@@ -426,7 +426,7 @@ h1,h2,h3{letter-spacing:-.03em}
 .lvl-btn.on small{color:rgba(255,255,255,.9)}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .qbtn{min-height:34px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:600;color:var(--txt2)}
-.qbtn:active{background:var(--accent-soft);color:var(--accent2);border-color:var(--accent-line)}
+.qbtn.on,.qbtn:active{background:var(--accent-soft);color:var(--accent2);border-color:var(--accent-line)}
 .sheet-actions{display:flex;gap:8px;padding:8px 0 4px}
 .sheet-actions .btn{flex:1}
 form.sheet-body > .sheet-actions{
@@ -487,7 +487,7 @@ form.sheet-body > .sheet-actions{
 .daygroup::after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* ---------- guide ---------- */
-.guide-tabs{display:flex;gap:7px;padding:4px 18px 10px}
+.guide-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:4px 18px 10px}
 .gtab{flex:1;min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);font-size:13px;font-weight:700;color:var(--txt2)}
 .gtab.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .guide-wrap{overflow:auto;border-radius:14px;border:1px solid var(--line);background:#fff;-webkit-overflow-scrolling:touch}
@@ -838,7 +838,8 @@ form.sheet-body > .sheet-actions{
     </button>
   </div>
   <div class="guide-tabs">
-    <button class="gtab on" data-gtab="machine">머신 4종</button>
+    <button class="gtab on" data-gtab="machine">머신 기본 4종</button>
+    <button class="gtab" data-gtab="machine2">추가 머신 6종</button>
     <button class="gtab" data-gtab="posture">주말 맨몸</button>
     <button class="gtab" data-gtab="theraband">세라밴드</button>
   </div>
@@ -968,13 +969,42 @@ form.sheet-body > .sheet-actions{
   </div>
   <form class="sheet-body" id="customForm" novalidate>
     <label class="fl">
-      <span class="lb">운동 이름</span>
-      <input type="text" id="cfName" placeholder="예: 덤벨 숄더 레이즈" autocomplete="off">
+      <span class="lb">운동 이름 <span class="hint">직접 입력 또는 머신 선택</span></span>
+      <input type="text" id="cfName" placeholder="예: 덤벨 숄더 레이즈 (아래 머신 선택 가능)" autocomplete="off">
     </label>
-    <label class="fl">
-      <span class="lb">세트 · 횟수 <span class="hint">자유롭게</span></span>
+    <div class="quick" id="cfMachines" style="margin-top:2px;margin-bottom:4px">
+      <button type="button" class="qbtn" data-m="체스트 프레스" data-reps="12회" data-sets="3" data-rest="50">체스트 프레스</button>
+      <button type="button" class="qbtn" data-m="숄더 프레스" data-reps="12회" data-sets="3" data-rest="50">숄더 프레스</button>
+      <button type="button" class="qbtn" data-m="랫풀다운" data-reps="12회" data-sets="3" data-rest="50">랫풀다운</button>
+      <button type="button" class="qbtn" data-m="시티드 로우" data-reps="12회" data-sets="3" data-rest="50">시티드 로우</button>
+      <button type="button" class="qbtn" data-m="펙플라이" data-reps="15회" data-sets="3" data-rest="50">펙플라이</button>
+      <button type="button" class="qbtn" data-m="리어델트" data-reps="15회" data-sets="3" data-rest="50">리어델트</button>
+      <button type="button" class="qbtn" data-m="델토이드 레이즈" data-reps="12회" data-sets="3" data-rest="50">델토이드 레이즈</button>
+      <button type="button" class="qbtn" data-m="바이셉스 컬" data-reps="12회" data-sets="3" data-rest="50">바이셉스 컬</button>
+      <button type="button" class="qbtn" data-m="트라이셉스 프레스" data-reps="12회" data-sets="3" data-rest="50">트라이셉스 프레스</button>
+      <button type="button" class="qbtn" data-m="레그 프레스" data-reps="12회" data-sets="3" data-rest="60">레그 프레스</button>
+      <button type="button" class="qbtn" data-m="힙 어브덕션" data-reps="15회" data-sets="3" data-rest="50">힙 어브덕션</button>
+      <button type="button" class="qbtn" data-m="힙 어덕션" data-reps="15회" data-sets="3" data-rest="50">힙 어덕션</button>
+      <button type="button" class="qbtn" data-m="친/딥 어시스트" data-reps="10회" data-sets="2" data-rest="60">친/딥 어시스트</button>
+      <button type="button" class="qbtn" data-m="로잉머신" data-reps="15분" data-sets="1" data-rest="0">로잉머신</button>
+      <button type="button" class="qbtn" data-m="사이클" data-reps="15분" data-sets="1" data-rest="0">사이클</button>
+      <button type="button" class="qbtn" data-m="트레드밀" data-reps="20분" data-sets="1" data-rest="0">트레드밀</button>
+    </div>
+    <div class="fl">
+      <span class="lb">세트당 횟수 · 시간 <span class="hint">선택하거나 아래에 직접 입력</span></span>
+      <div class="quick" id="cfReps" style="margin-top:0;margin-bottom:6px">
+        <button type="button" class="qbtn" data-rep="8회">8회</button>
+        <button type="button" class="qbtn" data-rep="10회">10회</button>
+        <button type="button" class="qbtn on" data-rep="12회">12회</button>
+        <button type="button" class="qbtn" data-rep="15회">15회</button>
+        <button type="button" class="qbtn" data-rep="20회">20회</button>
+        <button type="button" class="qbtn" data-rep="10분">10분</button>
+        <button type="button" class="qbtn" data-rep="15분">15분</button>
+        <button type="button" class="qbtn" data-rep="20분">20분</button>
+        <button type="button" class="qbtn" data-rep="30분">30분</button>
+      </div>
       <input type="text" id="cfDetail" placeholder="예: 12회 × 3세트" autocomplete="off">
-    </label>
+    </div>
     <div class="fl">
       <span class="lb">세트 수 <span class="hint">체크박스 개수</span></span>
       <div class="levels" id="cfSets">
@@ -2798,9 +2828,11 @@ form.sheet-body > .sheet-actions{
     if (e.target.closest('[data-add-custom]')) {
       $('#customSub').textContent = (parseISO(selDate).getMonth() + 1) + '월 ' + parseISO(selDate).getDate() + '일 · 직접 추가';
       $('#cfName').value = '';
-      $('#cfDetail').value = '';
+      $$('#cfMachines .qbtn').forEach(function (x) { x.classList.remove('on'); });
+      $$('#cfReps .qbtn').forEach(function (x) { x.classList.toggle('on', x.dataset.rep === '12회'); });
       $$('#cfSets .lvl-btn').forEach(function (x) { x.classList.toggle('on', x.dataset.sets === '3'); });
-      $$('#cfRest button').forEach(function (x) { x.classList.toggle('on', x.dataset.rest === '60'); });
+      $$('#cfRest button').forEach(function (x) { x.classList.toggle('on', x.dataset.rest === '50'); });
+      $('#cfDetail').value = '12회 × 3세트';
       openSheet('customSheet');
     }
   });
@@ -2954,10 +2986,50 @@ form.sheet-body > .sheet-actions{
   $('#bodyForm').addEventListener('submit', saveBody);
 
   // 운동 추가 폼
+  function syncCustomDetail() {
+    var repBtn = $('#cfReps .qbtn.on');
+    var setsBtn = $('#cfSets .lvl-btn.on');
+    var rep = repBtn ? repBtn.dataset.rep : '';
+    var sets = setsBtn ? Number(setsBtn.dataset.sets) : 3;
+    if (!rep) return;
+    if (rep.indexOf('분') !== -1 && sets === 1) {
+      $('#cfDetail').value = rep;
+    } else {
+      $('#cfDetail').value = rep + ' × ' + sets + '세트';
+    }
+  }
+  $('#cfName').addEventListener('input', function () {
+    var v = $('#cfName').value.trim();
+    $$('#cfMachines .qbtn').forEach(function (x) { x.classList.toggle('on', x.dataset.m === v); });
+  });
+  $('#cfMachines').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-m]');
+    if (!b) return;
+    $$('#cfMachines .qbtn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    $('#cfName').value = b.dataset.m;
+    var sets = b.dataset.sets || '3';
+    var rest = b.dataset.rest || '50';
+    var reps = b.dataset.reps || '12회';
+    $$('#cfSets .lvl-btn').forEach(function (x) { x.classList.toggle('on', x.dataset.sets === sets); });
+    $$('#cfRest button').forEach(function (x) { x.classList.toggle('on', x.dataset.rest === rest); });
+    $$('#cfReps .qbtn').forEach(function (x) { x.classList.toggle('on', x.dataset.rep === reps); });
+    syncCustomDetail();
+  });
+  $('#cfReps').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rep]');
+    if (!b) return;
+    $$('#cfReps .qbtn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    if (b.dataset.rep.indexOf('분') !== -1) {
+      $$('#cfSets .lvl-btn').forEach(function (x) { x.classList.toggle('on', x.dataset.sets === '1'); });
+      $$('#cfRest button').forEach(function (x) { x.classList.toggle('on', x.dataset.rest === '0'); });
+    }
+    syncCustomDetail();
+  });
   $('#cfSets').addEventListener('click', function (e) {
     var b = e.target.closest('[data-sets]');
     if (!b) return;
     $$('#cfSets .lvl-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    syncCustomDetail();
   });
   $('#cfRest').addEventListener('click', function (e) {
     var b = e.target.closest('[data-rest]');
@@ -3041,13 +3113,22 @@ form.sheet-body > .sheet-actions{
         '팔은 어깨 높이, 어깨를 내리고 날개뼈를 모으며 가슴 앞으로 당기세요.',
         '밴드는 짧게 잡지 말고, 당길 때 숨을 내쉬고 천천히 되돌리세요.',
         '어깨·팔꿈치가 불편하면 반동 없이 가동범위를 줄여서 하세요.']
+    },
+    machine2: {
+      src: 'guides/machines-extra.webp',
+      tips: ['숄더 프레스: 손목·팔꿈치를 수직으로 두고 허리가 과하게 젖혀지지 않게 복부에 힘 주세요.',
+        '펙플라이 / 리어델트: 어깨를 내린 상태에서 가슴 또는 후면 어깨에만 자극이 오게 천천히 움직이세요.',
+        '힙 어브덕션 / 어덕션: 허리를 등받이에 붙이고 반동 없이 끝 지점에서 1초 멈춘 뒤 모으세요.',
+        '친/딥 어시스트: 보조 무게를 충분히 걸고 어깨가 으쓱 올라가지 않게 날개뼈부터 내리세요.',
+        '바이셉스 컬 / 트라이셉스 프레스: 팔꿈치를 패드나 옆구리에 고정하고 팔 힘으로만 천천히 수축·이완하세요.',
+        '유산소(로잉머신·사이클·트레드밀): 사이클 안장은 페달 최하단에서 무릎이 살짝 구부러지는 높이, 로잉은 다리→허리→팔 순서로 당기세요.']
     }
   };
   function openGuide(key) {
     var g = GUIDE[key] || GUIDE.machine;
     $('#guideWrap').classList.remove('zoom');
     $('#guideImg').src = g.src;
-    var guideAlt = { machine: '머신 4종 자세 가이드', posture: '주말 맨몸 동작 가이드', theraband: '세라밴드 2동작 가이드' };
+    var guideAlt = { machine: '머신 기본 4종 자세 가이드', machine2: '추가 머신 6종 자세 가이드', posture: '주말 맨몸 동작 가이드', theraband: '세라밴드 2동작 가이드' };
     $('#guideImg').alt = guideAlt[key] || '운동 자세 가이드';
     $('#guideTips').innerHTML = '<ul style="padding-left:18px;margin:0">' + g.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
     $$('.gtab').forEach(function (b) { b.classList.toggle('on', b.dataset.gtab === key); });

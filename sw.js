@@ -1,6 +1,6 @@
-const CACHE = 'workout-log-v9';
+const CACHE = 'workout-log-v10';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './guides/theraband-guide.webp',
-  './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
+  './guides/machines-extra.webp', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
