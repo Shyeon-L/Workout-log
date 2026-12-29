@@ -18,7 +18,7 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
   color-scheme:light;
   --bg:#f2f5f8;--bg2:#e8eef5;--card:#fff;--card2:#f8fafc;
   --line:#e2e8f0;--line2:#edf1f6;
-  --txt:#111a24;--txt2:#3c4a5c;--muted:#6d7b8d;
+  --txt:#111a24;--txt2:#3c4a5c;--muted:#6d7b8d;--ph:#94a3b4;
   --accent:#0e9f6e;--accent2:#0b8a72;--accent-ink:#fff;
   --accent-soft:#e4f6ee;--accent-line:#b6e7d4;
   --blue:#2f6fed;--blue-soft:#e9f0ff;
@@ -35,7 +35,7 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
   color-scheme:dark;
   --bg:#0b1117;--bg2:#080d12;--card:#151d26;--card2:#1a2330;
   --line:#26323f;--line2:#202a36;
-  --txt:#e9f0f7;--txt2:#c2cfdd;--muted:#8a9aad;
+  --txt:#e9f0f7;--txt2:#c2cfdd;--muted:#8a9aad;--ph:#6e8299;
   --accent:#2ad39a;--accent2:#22c1a3;--accent-ink:#06231a;
   --accent-soft:#0f2f27;--accent-line:#1d5c47;
   --blue:#7aa7ff;--blue-soft:#16233a;
@@ -217,7 +217,7 @@ h1,h2,h3{letter-spacing:-.03em}
 .setbtn.on svg{opacity:1;transform:none}
 .setbtn:active{transform:scale(.97)}
 .ex-fields{display:flex;gap:8px;margin-top:10px}
-.field{flex:0 0 84px;display:flex;flex-direction:column;gap:3px}
+.field{flex:0 0 96px;display:flex;flex-direction:column;gap:3px}
 .field.grow{flex:1 1 auto;min-width:0}
 .field span{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
 .field input{
@@ -225,6 +225,7 @@ h1,h2,h3{letter-spacing:-.03em}
   padding:0 10px;font-size:14px;width:100%;outline:none;
 }
 .field input:focus{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px var(--accent-soft)}
+.field input::placeholder{color:var(--ph);opacity:1;font-size:12.5px;letter-spacing:0}
 .minilink{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--accent2);margin-top:10px}
 .minilink svg{width:13px;height:13px}
 
@@ -2139,6 +2140,40 @@ form.sheet-body > .sheet-actions{
     return { total: total, done: done, pct: total ? Math.round(done / total * 100) : 0 };
   }
 
+  /* ================= 직전 기록 placeholder ================= */
+  function normName(s) { return String(s == null ? '' : s).trim().replace(/\s+/g, ' ').toLowerCase(); }
+  function monthDay(date) {
+    var d = parseISO(date);
+    return '(' + (d.getMonth() + 1) + '/' + d.getDate() + ')';
+  }
+  // date보다 이전 날짜의 기록에서 같은 운동(이름 기준)의 가장 최근 비어 있지 않은 무게·메모를 각각 찾는다.
+  function prevRecordsFor(date) {
+    var map = {};
+    var logs = store && store.logs ? store.logs : {};
+    var dates = Object.keys(logs).filter(function (k) { return k < date && logs[k] && logs[k].items; }).sort().reverse();
+    dates.forEach(function (dt) {
+      var recs = logs[dt].items;
+      allItemsOf(dt).forEach(function (it) {
+        var key = normName(it.name);
+        var rec = key ? recs[it.id] : null;
+        if (!rec || typeof rec !== 'object') return;
+        var e = map[key] || (map[key] = { weight: null, memo: null });
+        var w = rec.weight == null ? '' : String(rec.weight).trim();
+        var m = rec.memo == null ? '' : String(rec.memo).trim();
+        if (!e.weight && w) e.weight = { value: w, date: dt };
+        if (!e.memo && m) e.memo = { value: m, date: dt };
+      });
+    });
+    return map;
+  }
+  function prevPlaceholder(item, prev) {
+    var e = prev ? prev[normName(item.name)] : null;
+    return {
+      weight: e && e.weight ? '직전 ' + e.weight.value : '예: 20',
+      memo: e && e.memo ? monthDay(e.memo.date) + ' ' + e.memo.value : '자세·느낌 기록'
+    };
+  }
+
   /* ================= 운동 화면 ================= */
   function renderStrip() {
     var html = '';
@@ -2220,8 +2255,9 @@ form.sheet-body > .sheet-actions{
     return '<div class="check-row' + (on ? ' done' : '') + '">' + chk + chip + '</div>';
   }
 
-  function exHTML(date, item) {
+  function exHTML(date, item, prev) {
     var st = getState(date, item.id, item.sets);
+    var ph = prevPlaceholder(item, prev);
     var n = st.sets.filter(Boolean).length;
     var full = n >= item.sets;
     var btns = '';
@@ -2240,8 +2276,8 @@ form.sheet-body > .sheet-actions{
       (item.tip ? '<p class="tip">' + esc(item.tip) + '</p>' : '') +
       '<div class="sets">' + btns + '</div>' +
       '<div class="ex-fields">' +
-      (item.cardio && item.sets === 1 ? '' : '<label class="field"><span>무게(kg)</span><input inputmode="decimal" data-field="weight" value="' + esc(st.weight) + '" placeholder="예: 20"></label>') +
-      '<label class="field grow"><span>메모</span><input data-field="memo" value="' + esc(st.memo) + '" placeholder="자세·느낌 기록"></label>' +
+      (item.cardio && item.sets === 1 ? '' : '<label class="field"><span>무게(kg)</span><input inputmode="decimal" data-field="weight" value="' + esc(st.weight) + '" placeholder="' + esc(ph.weight) + '"></label>') +
+      '<label class="field grow"><span>메모</span><input data-field="memo" value="' + esc(st.memo) + '" placeholder="' + esc(ph.memo) + '"></label>' +
       '</div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center">' +
       (item.guide ? '<button class="minilink" data-guide="' + item.guide + '">' +
@@ -2250,11 +2286,11 @@ form.sheet-body > .sheet-actions{
       '</div></article>';
   }
 
-  function sectionHTML(date, sec) {
+  function sectionHTML(date, sec, prev) {
     var total = 0, done = 0;
     sec.items.forEach(function (i) { total += i.sets; done += doneCount(date, i.id, i.sets); });
     var allOn = total > 0 && done === total;
-    var body = sec.items.map(function (i) { return sec.mode === 'check' ? checkHTML(date, i) : exHTML(date, i); }).join('');
+    var body = sec.items.map(function (i) { return sec.mode === 'check' ? checkHTML(date, i) : exHTML(date, i, prev); }).join('');
     return '<section class="sec" data-sec="' + sec.phase + '">' +
       '<div class="sec-head"><div><h2>' + esc(sec.title) + ' <em>' + esc(sec.time) + '</em></h2>' +
       (sec.desc ? '<p>' + esc(sec.desc) + '</p>' : '') + '</div>' +
@@ -2265,9 +2301,10 @@ form.sheet-body > .sheet-actions{
   function renderPlan() {
     var p = planOf(selDate);
     var customs = customOf(selDate);
+    var prev = prevRecordsFor(selDate);
     var html = '';
     if (p) {
-      html += p.sections.map(function (s) { return sectionHTML(selDate, s); }).join('');
+      html += p.sections.map(function (s) { return sectionHTML(selDate, s, prev); }).join('');
     } else if (!customs.length) {
       html += '<div class="empty"><div class="em">🗓️</div><h3>이 날짜엔 계획이 없어요</h3>' +
         '<p>1주차(11/23~11/29) 계획은 기본으로 들어 있어요.<br>다른 날은 직접 운동을 추가해 기록할 수 있어요.</p>' +
@@ -2278,7 +2315,7 @@ form.sheet-body > .sheet-actions{
     if (customs.length) {
       html += '<section class="sec" data-sec="custom"><div class="sec-head"><div><h2>내가 추가한 운동</h2><p>' + customs.length + '개</p></div></div>';
       customs.forEach(function (c) {
-        html += exHTML(selDate, { id: c.id, name: c.name, sub: c.detail || '', sets: c.sets || 1, rest: c.rest || 0, tip: c.tip || '', custom: true });
+        html += exHTML(selDate, { id: c.id, name: c.name, sub: c.detail || '', sets: c.sets || 1, rest: c.rest || 0, tip: c.tip || '', custom: true }, prev);
       });
       html += '</section>';
     }
@@ -3419,7 +3456,7 @@ form.sheet-body > .sheet-actions{
       }).catch(function () { /* 오프라인 캐시는 없어도 앱은 동작 */ });
     });
   }
-  window.__WL = { store: function () { return store; }, selDate: function () { return selDate; } };
+  window.__WL = { store: function () { return store; }, selDate: function () { return selDate; }, prevOf: prevRecordsFor, placeholderOf: prevPlaceholder };
 })();
 
 </script>
